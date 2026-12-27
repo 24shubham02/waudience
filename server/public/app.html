@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6NPC2WVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-R6NPC2WVT4');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAudience — WhatsApp Community & Contact Intelligence Platform</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app" class="app-root">
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <a href="/" class="brand" style="text-decoration:none; color:inherit;" title="Return to WAudience Home">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">WAudience</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- App Navigation Tabs (Hidden when logged out) -->
+      <nav id="navTabs" class="nav-tabs hidden">
+        <button id="tabBtnGroups" class="nav-tab active" data-tab="groups">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Group Intelligence</span>
+        </button>
+        <button id="tabBtnFilter" class="nav-tab" data-tab="filter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <span>Number Validator</span>
+        </button>
+        <button id="tabBtnBiz" class="nav-tab" data-tab="biz">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          <span>Business Leads Finder</span>
+        </button>
+        <button id="tabBtnAdmin" class="nav-tab hidden" data-tab="admin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Admin Portal</span>
+        </button>
+      </nav>
+
+      <!-- Nav Right: Connection Status & Profile -->
+      <div class="nav-right">
+        <div id="waStatusBadge" class="status-badge disconnected hidden" title="WhatsApp Connection Status">
+          <span class="status-dot"></span>
+          <span id="waStatusText">WhatsApp Offline</span>
+        </div>
+        <button type="button" id="btnOpenLogs" class="btn-terminal-pill hidden" title="Live Server & Extraction Logs">
+          <span class="terminal-dot"></span>
+          <span>Live Logs</span>
+        </button>
+        <div id="userProfilePill" class="user-pill hidden">
+          <span id="userNameText" class="user-name">User</span>
+          <button id="btnLogout" class="btn-logout" title="Sign Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+        <button id="btnOpenAuth" class="btn btn-primary btn-sm">
+          Sign In / Sign Up
+        </button>
+      </div>
+    </header>
+
+    <!-- Impersonation Banner (Shown when Super Admin is viewing as a customer) -->
+    <div id="impersonationBanner" class="impersonation-banner hidden">
+      <div class="impersonation-banner-inner">
+        <span>👁️ <strong>Super Admin Mode:</strong> Viewing account as <span id="impersonatedUserLabel">—</span></span>
+        <button type="button" id="btnExitImpersonation" class="btn btn-sm impersonation-exit-btn">
+          ↩ Return to Super Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content Body -->
+    <main class="main-container">
+
+      <!-- AUTH SCREEN (Shown if not logged in) -->
+      <section id="authSection" class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-header">
+            <div class="auth-badge">100% Passwordless & Secure</div>
+            <h2 id="authTitle">Welcome to WAudience</h2>
+            <p id="authSubtitle">Audience Intelligence & Contact Extraction for WhatsApp</p>
+          </div>
+
+          <div class="auth-toggle">
+            <button id="toggleLoginBtn" class="toggle-btn active">Sign In (OTP)</button>
+            <button id="toggleSignupBtn" class="toggle-btn">Create Account</button>
+          </div>
+
+          <!-- SIGN IN STEP 1 FORM -->
+          <form id="loginStep1Form" class="auth-form">
+            <div class="form-group">
+              <label for="loginIdentifier">Email Address or WhatsApp Number</label>
+              <input type="text" id="loginIdentifier" placeholder="name@example.com or +919826000000" required />
+              <span class="form-hint">Enter your registered email or phone to receive a 6-digit login code.</span>
+            </div>
+            <button type="submit" id="btnRequestLoginOtp" class="btn btn-primary btn-block">
+              Send Login Code
+            </button>
+          </form>
+
+          <!-- SIGN IN STEP 2 FORM -->
+          <form id="loginStep2Form" class="auth-form hidden">
+            <div class="otp-banner">
+              Code sent to <strong id="loginTargetDisplay"></strong>
+            </div>
+            <div class="form-group">
+              <label for="loginOtp">Enter 6-Digit Code</label>
+              <input type="text" id="loginOtp" maxlength="6" class="otp-input" placeholder="••••••" required />
+            </div>
+            <button type="submit" id="btnVerifyLogin" class="btn btn-primary btn-block">
+              Verify & Enter Dashboard
+            </button>
+            <button type="button" id="btnBackToLoginStep1" class="btn btn-ghost btn-block btn-sm">
+              Change Email / Number
+            </button>
+          </form>
+
+          <!-- SIGN UP STEP 1 FORM -->
+          <form id="signupStep1Form" class="auth-form hidden">
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <input type="text" id="signupName" placeholder="e.g. Rahul Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <input type="email" id="signupEmail" placeholder="rahul@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPhone">WhatsApp Number (with country code)</label>
+              <input type="tel" id="signupPhone" placeholder="+919826000000" required />
+              <span class="form-hint">⚠️ Important: Only this exact WhatsApp number can be linked to your account.</span>
+            </div>
+            <button type="submit" id="btnRequestSignupOtps" class="btn btn-primary btn-block">
+              Verify with Dual OTP
+            </button>
+          </form>
+
+          <!-- SIGN UP STEP 2 FORM -->
+          <form id="signupStep2Form" class="auth-form hidden">
+            <div class="otp-banner">
+              Enter the codes sent to verify both channels:
+            </div>
+            <div class="form-group">
+              <label for="signupEmailOtp">📩 Email Verification Code</label>
+              <input type="text" id="signupEmailOtp" maxlength="6" class="otp-input" placeholder="••••••" required />
+            </div>
+            <div class="form-group">
+              <label for="signupPhoneOtp">💬 WhatsApp Verification Code</label>
+              <input type="text" id="signupPhoneOtp" maxlength="6" class="otp-input" placeholder="••••••" required />
+            </div>
+            <button type="submit" id="btnVerifySignup" class="btn btn-primary btn-block">
+              Complete Account Registration
+            </button>
+            <button type="button" id="btnBackToSignupStep1" class="btn btn-ghost btn-block btn-sm">
+              Back to Details
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- DASHBOARD: TAB 1 - GROUP INTELLIGENCE -->
+      <section id="groupsTabSection" class="dashboard-tab hidden">
+        <!-- Groups & Extraction Section -->
+        <div class="grid-2-col">
+          <!-- Left Column: Groups Selector -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h4>Your WhatsApp Groups</h4>
+                <p class="panel-sub">Click a group to instantly view and extract members.</p>
+              </div>
+              <button id="btnRefreshGroups" class="btn btn-ghost btn-sm" title="Refresh Groups List">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              </button>
+            </div>
+
+            <!-- Group Search & Sort Toolbar -->
+            <div class="group-filter-toolbar">
+              <input type="search" id="groupSearchInput" class="input-search" placeholder="🔍 Search groups by name…" style="width:100%; margin-bottom:0.5rem;" />
+              <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+                <select id="groupSortSelect" class="select-filter" style="flex:1; font-size:0.78rem;">
+                  <option value="members-desc">👥 Highest Members</option>
+                  <option value="members-asc">👤 Lowest Members</option>
+                  <option value="name-asc">🔤 Name (A → Z)</option>
+                  <option value="name-desc">🔤 Name (Z → A)</option>
+                  <option value="newest">📅 Newest First</option>
+                </select>
+                <select id="groupFilterSelect" class="select-filter" style="flex:1; font-size:0.78rem;">
+                  <option value="all">All Groups</option>
+                  <option value="standard">Standard Groups</option>
+                  <option value="channel">Channels / Hidden</option>
+                  <option value="large">Large (100+)</option>
+                  <option value="small">Small (&lt; 50)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="selectedGroupBanner" class="selected-group-banner hidden">
+              <span>Selected: <strong id="selectedGroupName">—</strong> (<span id="selectedGroupSize">0</span> members)</span>
+            </div>
+
+            <div id="groupsListContainer" class="groups-list">
+              <div class="empty-state">
+                <p>Connect your WhatsApp to automatically load your groups.</p>
+              </div>
+            </div>
+
+            <div class="panel-footer" style="display:flex; gap:0.5rem;">
+              <button id="btnRefreshSelectedGroup" class="btn btn-outline" style="flex:1;" disabled>
+                🔄 Refresh Group
+              </button>
+              <button id="btnInspectSelectedGroup" class="btn btn-outline hidden" style="flex:1;" disabled title="Inspect raw WhatsApp XML attributes and diagnose why numbers are missing">
+                🔬 Debug Group IQ
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Extracted Contacts & Exporters -->
+          <div class="panel" id="extractedAudiencePanel">
+            <div class="panel-header">
+              <div>
+                <h4>Extracted Contacts & Audience</h4>
+                <p id="dedupeSummaryText" class="panel-sub">Click a group on the left to extract audience.</p>
+              </div>
+              <div class="export-group">
+                <button id="btnExportVcf" class="btn btn-sm btn-outline" disabled title="Direct Phone Import">
+                  Smart VCF
+                </button>
+                <button id="btnExportMetaAds" class="btn btn-sm btn-outline" disabled title="Facebook/Instagram Ads Format">
+                  Meta Ads CSV
+                </button>
+                <button id="btnExportExcel" class="btn btn-sm btn-primary" disabled title="Microsoft Excel (.xlsx)">
+                  Excel (.xlsx)
+                </button>
+                <button id="btnExportCsv" class="btn btn-sm btn-outline" disabled title="Standard CSV Format">
+                  CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Skip Options Toolbar (Skip Admins, Skip Saved Contacts) -->
+            <div class="audience-skip-toolbar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:0.75rem; background:#f8fafc; padding:0.6rem 0.85rem; border-radius:var(--radius-md); border:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:1.25rem;">
+                <label class="option-checkbox-row" style="margin:0; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chkSkipAdmins" />
+                  <span>🚫 Skip Group Admins</span>
+                </label>
+                <label class="option-checkbox-row" style="margin:0; font-size:0.8rem; font-weight:600;">
+                  <input type="checkbox" id="chkSkipSaved" />
+                  <span>🚫 Skip Saved Contacts (Cold Leads Only)</span>
+                </label>
+              </div>
+              <span id="filteredContactsCountBadge" class="tag tag-extractable" style="font-size:0.75rem;">Showing 0 contacts</span>
+            </div>
+
+            <!-- Contacts Filter Toolbar -->
+            <div class="table-toolbar">
+              <input type="text" id="contactSearchInput" placeholder="Search by phone or group…" class="input-search" />
+              <select id="countryFilterSelect" class="select-filter">
+                <option value="ALL">All Countries</option>
+                <option value="91">🇮🇳 India (+91)</option>
+                <option value="1">🇺🇸 USA / Canada (+1)</option>
+                <option value="971">🇦🇪 UAE (+971)</option>
+                <option value="44">🇬🇧 UK (+44)</option>
+              </select>
+            </div>
+
+            <!-- Contacts Table Container -->
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Phone Number</th>
+                    <th>Role</th>
+                    <th>Contact Status</th>
+                    <th>Group</th>
+                  </tr>
+                </thead>
+                <tbody id="contactsTableBody">
+                  <tr class="empty-table-row">
+                    <td colspan="5">Select a group from the left to view members.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD: TAB 2 - NUMBER VALIDATOR -->
+      <section id="filterTabSection" class="dashboard-tab hidden">
+        <!-- Live Active Queue Progress Card (Visible when task is pending or processing) -->
+        <div id="queueProgressCard" class="queue-progress-card hidden">
+          <div class="queue-header">
+            <span class="queue-status-badge">
+              <span class="queue-pulse-dot"></span>
+              <span id="queueStatusText">Worker Running</span>
+            </span>
+            <span id="queueTaskName" style="font-size: 0.82rem; color: #94a3b8; font-weight: 600;">Processing...</span>
+          </div>
+
+          <div class="queue-main-row">
+            <div>
+              <div id="queueProgressPercent" class="queue-percent-large">0.0%</div>
+              <div class="queue-task-label" id="queueProgressSub">Validating phone numbers against WhatsApp servers...</div>
+            </div>
+            <button id="btnCancelTask" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.25); color: #f87171;">
+              Cancel Task
+            </button>
+          </div>
+
+          <div class="queue-progress-bar-bg">
+            <div id="queueProgressBarFill" class="queue-progress-bar-fill"></div>
+          </div>
+
+          <div class="queue-metrics-grid">
+            <div class="queue-metric">
+              <span class="queue-metric-val" id="queueMetricTotal">0</span>
+              <span class="queue-metric-lbl">Total Uploaded</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val" id="queueMetricScanned">0</span>
+              <span class="queue-metric-lbl">Scanned So Far</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val active-txt" id="queueMetricActive">0</span>
+              <span class="queue-metric-lbl">Active WhatsApp</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val dead-txt" id="queueMetricInactive">0</span>
+              <span class="queue-metric-lbl">Inactive / Dead</span>
+            </div>
+          </div>
+
+          <div class="queue-actions">
+            <span class="queue-tip">💡 Safe to close or navigate away. Worker runs continuously in the background on the server.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>WhatsApp Number Filter & Fast Validator</h3>
+              <p class="panel-sub">Verify active vs dead WhatsApp numbers with 0 messages sent. Processed safely in worker queue up to 5 Lakh numbers.</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <!-- Left: Input & Upload Area -->
+            <div class="filter-input-col">
+              <!-- Drag and Drop File Upload -->
+              <div class="dropzone-container" id="fileDropzone">
+                <input type="file" id="filterFileInput" accept=".xlsx,.xls,.csv,.txt,.tsv" hidden />
+                <span class="dropzone-icon">📁</span>
+                <div class="dropzone-title">Upload Excel (.xlsx, .xls) or CSV / TXT File</div>
+                <div class="dropzone-sub">Drag & drop your file here or click to browse (up to 5 Lakh numbers)</div>
+                <div id="selectedFileBadge" class="dropzone-file-selected hidden">
+                  <span id="selectedFileName">file.csv</span>
+                  <button type="button" id="btnClearFile" style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer;">✕</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="bulkNumbersTextarea">Or Paste Phone Numbers Directly</label>
+                <textarea id="bulkNumbersTextarea" rows="7" placeholder="+919826000000&#10;+919425012433&#10;+12025550143&#10;918889990000"></textarea>
+                <span class="form-hint">Supports international (+91, +1, +44) & domestic formats. Deduplicated automatically.</span>
+              </div>
+
+              <button id="btnStartValidation" class="btn btn-primary btn-block" style="margin-top: 0.75rem;">
+                🚀 Start Number Validation
+              </button>
+            </div>
+
+            <!-- Right: Results & Segmentation -->
+            <div class="filter-results-col">
+              <div class="stats-row" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="stat-card active-card">
+                  <span class="stat-number" id="statActiveCount">0</span>
+                  <span class="stat-label">Active WhatsApp</span>
+                </div>
+                <div class="stat-card inactive-card">
+                  <span class="stat-number" id="statInactiveCount">0</span>
+                  <span class="stat-label">Inactive / Dead</span>
+                </div>
+              </div>
+
+              <!-- Filter Tabs -->
+              <div class="filter-result-tabs">
+                <button class="filter-tab-btn active" data-res="active">Active Numbers (<span id="tabCountActive">0</span>)</button>
+                <button class="filter-tab-btn" data-res="inactive">Inactive / Dead (<span id="tabCountInactive">0</span>)</button>
+              </div>
+
+              <!-- Filter Output Table Preview -->
+              <div class="table-container small-table">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Phone Number</th>
+                      <th>WhatsApp Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="filterTableBody">
+                    <tr class="empty-table-row">
+                      <td colspan="3">No validation results yet. Upload a file or paste numbers to start.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="panel-footer" style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <button id="btnDownloadValidVcf" class="btn btn-outline btn-sm" disabled>Download Valid VCF</button>
+                <button id="btnDownloadValidCsv" class="btn btn-primary btn-sm" disabled>Download Valid CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAST VALIDATION TASKS & HISTORY -->
+        <div class="panel" style="margin-top: 1.5rem;">
+          <div class="panel-header">
+            <div>
+              <h4>Number Validator History</h4>
+              <p class="panel-sub">Past validation tasks and download center for active/dead numbers.</p>
+            </div>
+            <button id="btnRefreshTasks" class="btn btn-ghost btn-sm">🔄 Refresh Tasks</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Source / File</th>
+                  <th>Total</th>
+                  <th>Active</th>
+                  <th>Inactive</th>
+                  <th>Status</th>
+                  <th>Downloads & Actions</th>
+                </tr>
+              </thead>
+              <tbody id="taskHistoryTableBody">
+                <tr><td colspan="7" class="empty-state">Loading task history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD: TAB 3 - BUSINESS PROFILER (DEDICATED TOOL) -->
+      <section id="bizTabSection" class="dashboard-tab hidden">
+        <!-- Live Active Business Queue Progress Card -->
+        <div id="bizQueueProgressCard" class="queue-progress-card hidden">
+          <div class="queue-header">
+            <span class="queue-status-badge">
+              <span class="queue-pulse-dot"></span>
+              <span id="bizQueueStatusText">Enricher Running</span>
+            </span>
+            <span id="bizQueueTaskName" style="font-size: 0.82rem; color: #94a3b8; font-weight: 600;">Processing...</span>
+          </div>
+
+          <div class="queue-main-row">
+            <div>
+              <div id="bizQueueProgressPercent" class="queue-percent-large">0.0%</div>
+              <div class="queue-task-label" id="bizQueueProgressSub">Extracting business profiles, emails & categories...</div>
+            </div>
+            <button id="btnCancelBizTask" class="btn btn-outline btn-sm" style="border-color: rgba(255,255,255,0.25); color: #f87171;">
+              Cancel Task
+            </button>
+          </div>
+
+          <div class="queue-progress-bar-bg">
+            <div id="bizQueueProgressBarFill" class="queue-progress-bar-fill"></div>
+          </div>
+
+          <div class="queue-metrics-grid">
+            <div class="queue-metric">
+              <span class="queue-metric-val" id="bizQueueMetricTotal">0</span>
+              <span class="queue-metric-lbl">Total Uploaded</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val" id="bizQueueMetricScanned">0</span>
+              <span class="queue-metric-lbl">Audited</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val biz-txt" id="bizQueueMetricBusiness">0</span>
+              <span class="queue-metric-lbl">Verified Business</span>
+            </div>
+            <div class="queue-metric">
+              <span class="queue-metric-val active-txt" id="bizQueueMetricPersonal">0</span>
+              <span class="queue-metric-lbl">Personal WA</span>
+            </div>
+          </div>
+
+          <div class="queue-actions">
+            <span class="queue-tip">💡 Background B2B Profiler queries WhatsApp Business catalog and metadata.</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>WhatsApp Business Leads Finder & B2B Profile Enricher</h3>
+              <p class="panel-sub">Upload phone lists to discover high-value WhatsApp Business accounts and enrich official Category, Description, Email, and Website.</p>
+            </div>
+          </div>
+
+          <div class="grid-2-col">
+            <!-- Left: Input & Upload Area -->
+            <div class="filter-input-col">
+              <div class="dropzone-container" id="bizFileDropzone">
+                <input type="file" id="bizFileInput" accept=".xlsx,.xls,.csv,.txt,.tsv" hidden />
+                <span class="dropzone-icon">💼</span>
+                <div class="dropzone-title">Upload Excel (.xlsx, .xls) or CSV / TXT File</div>
+                <div class="dropzone-sub">Drop lead list here to classify Business vs Personal accounts</div>
+                <div id="bizSelectedFileBadge" class="dropzone-file-selected hidden">
+                  <span id="bizSelectedFileName">leads.csv</span>
+                  <button type="button" id="bizBtnClearFile" style="background:none; border:none; color:#ef4444; font-weight:bold; cursor:pointer;">✕</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label for="bizBulkNumbersTextarea">Or Paste Phone Numbers Directly</label>
+                <textarea id="bizBulkNumbersTextarea" rows="7" placeholder="+919826000000&#10;+919425012433&#10;+12025550143"></textarea>
+                <span class="form-hint">Automatically extracts Category, Business Description, Email, and Website.</span>
+              </div>
+
+              <button id="btnStartBizValidation" class="btn btn-primary btn-block" style="margin-top: 0.75rem; background: #2563eb;">
+                💼 Discover B2B Business Accounts
+              </button>
+            </div>
+
+            <!-- Right: Results & Segmentation -->
+            <div class="filter-results-col">
+              <div class="stats-row">
+                <div class="stat-card business-card">
+                  <span class="stat-number" id="bizStatBusinessCount">0</span>
+                  <span class="stat-label">WhatsApp Business</span>
+                </div>
+                <div class="stat-card active-card">
+                  <span class="stat-number" id="bizStatPersonalCount">0</span>
+                  <span class="stat-label">Personal Accounts</span>
+                </div>
+                <div class="stat-card inactive-card">
+                  <span class="stat-number" id="bizStatInactiveCount">0</span>
+                  <span class="stat-label">Inactive / Dead</span>
+                </div>
+              </div>
+
+              <!-- Filter Tabs -->
+              <div class="filter-result-tabs">
+                <button class="biz-filter-tab-btn filter-tab-btn active" data-res="business">Business Leads (<span id="bizTabCountBiz">0</span>)</button>
+                <button class="biz-filter-tab-btn filter-tab-btn" data-res="personal">Personal (<span id="bizTabCountPersonal">0</span>)</button>
+                <button class="biz-filter-tab-btn filter-tab-btn" data-res="inactive">Inactive (<span id="bizTabCountInactive">0</span>)</button>
+              </div>
+
+              <!-- Output Table Preview -->
+              <div class="table-container small-table">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Phone</th>
+                      <th>Account</th>
+                      <th>Category</th>
+                      <th>Email</th>
+                      <th>Website</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bizFilterTableBody">
+                    <tr class="empty-table-row">
+                      <td colspan="6">No B2B profile results yet. Upload numbers to begin.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="panel-footer" style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <button id="btnDownloadBizVcf" class="btn btn-outline btn-sm" disabled>Download Business VCF</button>
+                <button id="btnDownloadBizCsv" class="btn btn-primary btn-sm" disabled style="background:#2563eb;">Download Business Leads CSV</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIZ HISTORY TABLE -->
+        <div class="panel" style="margin-top: 1.5rem;">
+          <div class="panel-header">
+            <div>
+              <h4>B2B Profiler History & Download Center</h4>
+              <p class="panel-sub">All completed WhatsApp Business discovery jobs are saved here.</p>
+            </div>
+            <button id="btnRefreshBizTasks" class="btn btn-ghost btn-sm">🔄 Refresh Tasks</button>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Source / File</th>
+                  <th>Total</th>
+                  <th>Business Leads</th>
+                  <th>Personal</th>
+                  <th>Inactive</th>
+                  <th>Status</th>
+                  <th>Downloads & Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bizTaskHistoryTableBody">
+                <tr><td colspan="8" class="empty-state">Loading task history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD: TAB 3 - SUPER ADMIN PORTAL -->
+      <section id="adminTabSection" class="dashboard-tab hidden">
+        <!-- KPI Summary Row -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Total Customers</div>
+            <div id="adminKpiTotalUsers" class="admin-kpi-value">—</div>
+            <div class="admin-kpi-sub">Registered accounts</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Active Last 24h</div>
+            <div id="adminKpiActiveToday" class="admin-kpi-value">—</div>
+            <div class="admin-kpi-sub">Logins or tool runs</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">WhatsApp Connected</div>
+            <div id="adminKpiConnectedWa" class="admin-kpi-value">—</div>
+            <div class="admin-kpi-sub">Live Baileys sessions</div>
+          </div>
+          <div class="admin-kpi-card">
+            <div class="admin-kpi-label">Tool Actions (24h)</div>
+            <div id="adminKpiToolActions" class="admin-kpi-value">—</div>
+            <div id="adminKpiTopTool" class="admin-kpi-sub">Top: —</div>
+          </div>
+        </div>
+
+        <!-- Customer Accounts Monitor (Full Width) -->
+        <div class="panel" style="margin-bottom: 1.5rem;">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h4>Customer Accounts Monitor</h4>
+              <p class="panel-sub">Last login, active tool usage, WhatsApp status, plan tier, and 1-click Login as User.</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="adminUserSearch" class="admin-search-input" placeholder="Search name, email, or phone..." />
+              <button id="btnRefreshUsers" class="btn btn-ghost btn-sm">Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Phone &amp; WA</th>
+                  <th>Last Login</th>
+                  <th>Tool Activity</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody">
+                <tr><td colspan="7">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2-col">
+          <!-- Left: User Tool & Login Activity Feed -->
+          <div class="panel">
+            <div class="panel-header" style="flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <h4>User Activity &amp; Login Audit</h4>
+                <p id="adminActivityFilterLabel" class="panel-sub">Showing all users' recent activity.</p>
+              </div>
+              <div style="display:flex; gap:0.4rem; align-items:center;">
+                <button type="button" id="btnClearActivityFilter" class="btn btn-ghost btn-sm hidden">All Users</button>
+                <div class="admin-subtabs">
+                  <button type="button" id="btnSubTabToolActivity" class="admin-subtab active">Tool Usage</button>
+                  <button type="button" id="btnSubTabLoginActivity" class="admin-subtab">Login History</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="adminToolActivityWrap" class="table-container" style="max-height: 420px; overflow-y: auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>User</th>
+                    <th>Tool</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminToolActivityBody">
+                  <tr><td colspan="4">Loading activity...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="adminLoginActivityWrap" class="table-container hidden" style="max-height: 420px; overflow-y: auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>User</th>
+                    <th>Method</th>
+                    <th>IP Address</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLoginActivityBody">
+                  <tr><td colspan="4">Loading login history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: System Status & Diagnostic Logs -->
+          <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <!-- Server & Live Diagnostics Panel -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Server &amp; WhatsApp Live Diagnostic Logs</h4>
+                  <p class="panel-sub">Real-time socket events, group query stanzas, and error logs.</p>
+                </div>
+                <button type="button" id="btnOpenLogsFromAdmin" class="btn btn-primary btn-sm">
+                  Open Live Terminal Console
+                </button>
+              </div>
+              <div style="background:#090d16; border-radius:8px; padding:1.25rem; border:1px solid #1e293b; font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#94a3b8;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; color:#e2e8f0; font-weight:600;">
+                  <span>System Stream Status: <span style="color:#10b981;">● Online &amp; Capturing</span></span>
+                  <span id="adminLogsQuickCount">Loading logs…</span>
+                </div>
+                <p style="margin:0 0 0.75rem 0; color:#cbd5e1; line-height:1.6;">
+                  Monitor live extraction steps, WhatsApp interactive IQ queries, and participant phone number resolutions in real-time.
+                </p>
+                <div style="display:flex; gap:0.5rem;">
+                  <button type="button" class="btn btn-terminal-sm" onclick="document.getElementById('btnOpenLogs').click()">
+                    📋 View Live Logs Stream
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Server Environment Configuration Status Card -->
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Gateway &amp; Mail Services Status</h4>
+                  <p class="panel-sub">Services managed securely via production server environment (.env).</p>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.75rem;">
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:0.75rem 1rem; background:#f8fafc; border:1px solid var(--border); border-radius:var(--radius-md);">
+                  <div>
+                    <strong style="font-size:0.85rem; color:var(--text-main);">Official WhatsApp Cloud API</strong>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Meta Graph API &amp; Customer OTP Delivery</div>
+                  </div>
+                  <span class="tag tag-status-ok" style="font-size:0.72rem;">Configured via .env</span>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:0.75rem 1rem; background:#f8fafc; border:1px solid var(--border); border-radius:var(--radius-md);">
+                  <div>
+                    <strong style="font-size:0.85rem; color:var(--text-main);">Transactional SMTP Mail Service</strong>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Host, Port 587, User &amp; Credentials</div>
+                  </div>
+                  <span class="tag tag-status-ok" style="font-size:0.72rem;">Configured via .env</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- QR CODE MODAL -->
+    <div id="qrModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h4>Link WhatsApp to WAudience</h4>
+          <button id="btnCloseQrModal" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="qr-box">
+            <img id="qrImage" src="" alt="WhatsApp Pairing QR Code" />
+            <div id="qrLoader" class="qr-loading">Generating pairing code…</div>
+          </div>
+          <div class="qr-instructions">
+            <ol>
+              <li>Open WhatsApp on your mobile phone.</li>
+              <li>Tap <strong>Settings</strong> or <strong>Menu (⋮)</strong> &gt; <strong>Linked Devices</strong>.</li>
+              <li>Tap <strong>Link a device</strong> and point your phone at this QR code.</li>
+            </ol>
+            <div class="qr-warning">
+              ⚠️ <strong>Strict Rule:</strong> You must scan with your registered WhatsApp number (<span id="qrRegisteredNumberSpan"></span>). Any other number will be rejected.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM CONFIRM MODAL -->
+    <div id="customConfirmModal" class="modal-overlay hidden">
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h4 id="confirmModalTitle">Confirm Action</h4>
+          <button id="btnCloseConfirmModal" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body text-left">
+          <p id="confirmModalMsg" class="dialog-msg"></p>
+          <div class="modal-actions-right">
+            <button type="button" id="btnCancelConfirmModal" class="btn btn-ghost btn-sm">Cancel</button>
+            <button type="button" id="btnConfirmModalAction" class="btn btn-primary btn-sm">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM PROMPT MODAL -->
+    <div id="customPromptModal" class="modal-overlay hidden">
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h4 id="promptModalTitle">Custom Input</h4>
+          <button id="btnClosePromptModal" class="btn-close">&times;</button>
+        </div>
+        <form id="promptModalForm" class="modal-body text-left">
+          <p id="promptModalMsg" class="dialog-msg"></p>
+          <div class="form-group">
+            <input type="text" id="promptModalInput" class="input-block" />
+          </div>
+          <div class="modal-actions-right">
+            <button type="button" id="btnCancelPromptModal" class="btn btn-ghost btn-sm">Cancel</button>
+            <button type="submit" id="btnPromptModalSubmit" class="btn btn-primary btn-sm">Apply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- LIVE LOGS & SYSTEM DIAGNOSTICS MODAL -->
+    <div id="logsModal" class="modal-overlay hidden">
+      <div class="modal-card modal-terminal">
+        <div class="terminal-header">
+          <div class="terminal-title-row">
+            <span class="terminal-traffic-lights">
+              <span class="dot-red"></span>
+              <span class="dot-yellow"></span>
+              <span class="dot-green"></span>
+            </span>
+            <h4>⚡ Server &amp; WhatsApp Live Diagnostic Logs</h4>
+            <span class="tag-live-pulse"><span class="pulse-ring"></span> LIVE STREAM</span>
+          </div>
+          <button type="button" id="btnCloseLogsModal" class="terminal-close" aria-label="Close Logs">&times;</button>
+        </div>
+
+        <div class="terminal-toolbar">
+          <div class="terminal-filters">
+            <button type="button" class="log-filter-btn active" data-level="all">All</button>
+            <button type="button" class="log-filter-btn" data-level="ERROR">🔴 Errors</button>
+            <button type="button" class="log-filter-btn" data-level="WARN">🟡 Warnings</button>
+            <button type="button" class="log-filter-btn" data-level="GROUPS">👥 Groups</button>
+            <button type="button" class="log-filter-btn" data-level="WA_SOCKET">📡 Socket</button>
+            <button type="button" class="log-filter-btn" data-level="INSPECT">🔬 Group Probes</button>
+          </div>
+
+          <div class="terminal-actions">
+            <input type="text" id="logSearchInput" placeholder="Filter logs (e.g. group, error)..." class="terminal-search-input" />
+            <label class="terminal-auto-refresh">
+              <input type="checkbox" id="chkAutoRefreshLogs" checked />
+              <span>Auto (2.5s)</span>
+            </label>
+            <button type="button" id="btnRefreshLogsManual" class="btn-terminal-sm" title="Refresh Now">🔄</button>
+            <button type="button" id="btnCopyLogs" class="btn-terminal-sm" title="Copy All Logs">📋 Copy</button>
+            <button type="button" id="btnClearLogs" class="btn-terminal-sm" title="Clear Logs">🧹 Clear</button>
+          </div>
+        </div>
+
+        <div class="terminal-screen" id="terminalScreen">
+          <div id="terminalLogsList" class="terminal-log-entries">
+            <div class="terminal-loading">Loading live server logs...</div>
+          </div>
+        </div>
+
+        <div class="terminal-footer">
+          <div class="terminal-status-left">
+            <span id="terminalLogCount">0 logs</span>
+            <span class="footer-divider">•</span>
+            <span id="terminalLastSync">Syncing...</span>
+          </div>
+          <div class="terminal-status-right">
+            <span>Select any group and click <strong>"🔬 Debug Group IQ"</strong> to inspect raw WhatsApp XML attributes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- COMPACT FOOTER -->
+    <footer class="app-compact-footer">
+      <div class="footer-compact-inner">
+        <div class="footer-compact-left">
+          <span><strong>WAudience</strong> — An initiative by <strong>RT Internet Services</strong></span>
+          <span class="footer-divider">•</span>
+          <span class="footer-meta">Zero Messages Sent • Fast &amp; Reliable Contact Intelligence</span>
+        </div>
+        <div class="footer-compact-links">
+          <a href="/" target="_blank">Website Home</a>
+          <a href="/pricing" target="_blank">Pricing</a>
+          <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+          <a href="/terms" target="_blank">Terms</a>
+          <a href="/contact" target="_blank">Support</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

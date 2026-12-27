@@ -1,0 +1,17 @@
+# Secrets & Credentials
+.env
+server/.env
+Creds.txt
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Runtime Data & WhatsApp Sessions
+server/sessions/
+server/data/
+*.log
+
+# Build / Archive Artifacts
+*.zip
+server/*.zip

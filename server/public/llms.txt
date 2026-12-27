@@ -1,0 +1,36 @@
+# WAudience
+
+> WAudience (https://waudience.in) is an enterprise cloud platform by RT Internet Services designed for WhatsApp community intelligence, instant group contact extraction, and high-volume background phone number validation.
+
+## Core Capabilities & Services
+
+- **1-Second WhatsApp Group Contact Extractor**: Connect via read-only multi-device QR pairing and extract all participants from WhatsApp groups instantly without browser automation or DOM scrolling.
+- **Smart Contact Export Formats**:
+  - Microsoft Excel CSV (UTF-8 BOM, sep=, compatible)
+  - Smart VCF 3.0 (with customizable prefix for direct mobile address book import)
+  - Meta / Facebook Ads Custom Audience CSV (pre-formatted E.164 phone and country codes)
+- **High-Volume Bulk Number Validator**: Process 100,000 to 500,000+ phone numbers safely in automated background worker queues with real-time percentage progress tracking and downloadable CSV/VCF results.
+- **B2B Business Leads Finder**: Discover and filter WhatsApp Business accounts, extracting verified business categories, catalogs, emails, and websites.
+- **Audience Scrubbing & Filters**:
+  - Skip group administrators
+  - Skip already saved contacts
+  - Multi-group cross-deduplication
+  - Search, sort by highest/lowest member count, and filter standard vs hidden channels.
+- **100% Passwordless Security**: Authentication via dual OTPs dispatched to verified email and WhatsApp mobile numbers with brute-force attempt lockout and rate-limiting.
+
+## Key URLs
+
+- [Homepage](https://waudience.in/): Primary introduction to WAudience features, extraction workflows, and bulk validation.
+- [App Dashboard](https://waudience.in/app): Web application portal for group extraction, list validation, and contact exports.
+- [Pricing](https://waudience.in/pricing): Public beta free promotional access and enterprise plans.
+- [About Us](https://waudience.in/about): Background on the platform and RT Internet Services initiative.
+- [Contact Support](https://waudience.in/contact): Support form and inquiries.
+- [Privacy Policy](https://waudience.in/privacy-policy): Data handling, zero-message-sent compliance, and read-only protocol.
+- [Terms & Conditions](https://waudience.in/terms): Usage policies and responsible contact intelligence terms.
+- [Blog & Guides](https://waudience.in/blog): 50 comprehensive guides covering WhatsApp marketing, group lead extraction, list hygiene, and CRM integration.
+
+## Technical Specifications
+
+- **Protocol**: Direct multi-device read-only socket queries via Baileys engine.
+- **Zero Outbound Messages**: The extraction and validation engines do not send outbound marketing or spam messages, prioritizing account safety and operational reliability.
+- **Background Worker**: File streaming with batch worker queues and chunked pacing.
