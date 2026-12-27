@@ -9,6 +9,7 @@ const path = require('path');
 
 const publicDir = path.join(__dirname, '../../public');
 const blogDir = path.join(publicDir, 'blog');
+const blogImagesDir = path.join(blogDir, 'images');
 const blogHubPath = path.join(publicDir, 'blog.html');
 const sitemapPath = path.join(publicDir, 'sitemap.xml');
 
@@ -66,6 +67,7 @@ function buildArticleHtml(art) {
     headline: art.title,
     description: art.description,
     keywords: art.keywords,
+    ...(art.imageUrl ? { image: art.imageUrl } : {}),
     datePublished: art.date,
     dateModified: art.date,
     author: {
@@ -147,6 +149,7 @@ function buildArticleHtml(art) {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(art.title)}" />
   <meta name="twitter:description" content="${escapeHtml(art.description)}" />
+  ${art.imageUrl ? `<meta property="og:image" content="${escapeHtml(art.imageUrl)}" />\n  <meta name="twitter:image" content="${escapeHtml(art.imageUrl)}" />` : ''}
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -223,6 +226,9 @@ function buildArticleHtml(art) {
         <div class="article-callout">
           <strong>Key Takeaway:</strong> ${escapeHtml(art.description)}
         </div>
+        ${art.imageRelPath ? `<figure style="margin:1.75rem 0;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;background:#0f172a;">
+          <img src="${escapeHtml(art.imageRelPath)}" alt="${escapeHtml(art.imageAlt || art.title)}" style="width:100%;height:auto;display:block;max-height:460px;object-fit:cover;" loading="lazy" />
+        </figure>` : ''}
 
         <p>${art.intro}</p>
 
@@ -322,6 +328,7 @@ function updateBlogHub(art) {
 
   const cardHtml = `
   <article class="blog-card">
+    ${art.imageRelPath ? `<a href="/blog/${art.slug}" style="display:block;overflow:hidden;border-bottom:1px solid #e2e8f0;"><img src="${escapeHtml(art.imageRelPath)}" alt="${escapeHtml(art.imageAlt || art.title)}" style="width:100%;height:190px;object-fit:cover;display:block;" loading="lazy" /></a>` : ''}
     <div class="blog-card-body">
       <span class="blog-cat-tag">${escapeHtml(art.category)}</span>
       <h3 class="blog-card-title"><a href="/blog/${art.slug}">${escapeHtml(art.title)}</a></h3>
@@ -376,6 +383,23 @@ function publishBlogPost(input) {
     throw new Error('Invalid slug after sanitization.');
   }
 
+  let imageRelPath = '';
+  let imageUrl = '';
+  if (input.imageBase64) {
+    if (!fs.existsSync(blogImagesDir)) fs.mkdirSync(blogImagesDir, { recursive: true });
+    const rawB64 = String(input.imageBase64).replace(/^data:image\/\w+;base64,/, '');
+    const ext = ['png', 'jpg', 'jpeg', 'webp'].includes(String(input.imageExt || '').toLowerCase())
+      ? String(input.imageExt).toLowerCase()
+      : 'png';
+    const imgFilename = `${slug}.${ext}`;
+    fs.writeFileSync(path.join(blogImagesDir, imgFilename), Buffer.from(rawB64, 'base64'));
+    imageRelPath = `/blog/images/${imgFilename}`;
+    imageUrl = `${BASE_URL}${imageRelPath}`;
+  } else if (input.imageUrl) {
+    imageRelPath = String(input.imageUrl).trim();
+    imageUrl = imageRelPath.startsWith('http') ? imageRelPath : `${BASE_URL}${imageRelPath}`;
+  }
+
   const art = {
     slug,
     title: String(input.title).trim(),
@@ -385,6 +409,9 @@ function publishBlogPost(input) {
     keywords: String(input.keywords || `${slug.replace(/-/g, ' ')}, waudience, whatsapp marketing`).trim(),
     description: String(input.description).trim(),
     intro: String(input.intro).trim(),
+    imageRelPath,
+    imageUrl,
+    imageAlt: String(input.imageAlt || input.title).trim(),
     sections: Array.isArray(input.sections) ? input.sections : [],
     faqs: Array.isArray(input.faqs) ? input.faqs : []
   };
@@ -401,6 +428,7 @@ function publishBlogPost(input) {
   return {
     slug: art.slug,
     url: `${BASE_URL}/blog/${art.slug}`,
+    imageUrl: art.imageUrl || null,
     filePath: outFile,
     alreadyExisted,
     hubUpdated,
