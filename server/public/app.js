@@ -214,8 +214,13 @@
     }
 
     const isAdminRoute = window.location.pathname.includes('/admin') || window.location.hash.includes('admin');
+    const hash = (window.location.hash || '').toLowerCase();
     if (isAdminRoute && currentUser?.role === 'admin') {
       switchTab('admin');
+    } else if (hash === '#filter') {
+      switchTab('filter');
+    } else if (hash === '#biz') {
+      switchTab('biz');
     } else {
       switchTab('groups');
     }
